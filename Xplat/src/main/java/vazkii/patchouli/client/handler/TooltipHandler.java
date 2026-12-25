@@ -30,7 +30,7 @@ import vazkii.patchouli.common.util.ItemStackUtil;
 import vazkii.patchouli.xplat.IClientXplatAbstractions;
 
 public final class TooltipHandler {
-	private static final GuiPipeline LOOKUP_PIPELINE = GuiPipeline.of(() -> RenderPipelines.sky(SkyRenderer.SkyElement.SUNRISE_SUNSET));
+	private static final GuiPipeline LOOKUP_PIPELINE = GuiPipeline.of(() -> RenderPipelines.sky(new RenderPipelines.SkyParameters(SkyRenderer.SkyElement.SUNRISE_SUNSET)));
 	private static float lexiconLookupTime = 0;
 
 	public static void onTooltip(GuiGraphicsExtractor graphics, ItemStack stack, int mouseX, int mouseY) {
