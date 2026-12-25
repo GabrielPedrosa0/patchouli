@@ -4,9 +4,9 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.AbstractRecipeBookScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.client.gui.screens.recipebook.RecipeBookComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,14 +24,18 @@ import vazkii.patchouli.common.book.BookRegistry;
 
 import java.util.List;
 
-@Mixin(InventoryScreen.class)
-public abstract class MixinInventoryScreen extends AbstractRecipeBookScreen<InventoryMenu> {
-	public MixinInventoryScreen(InventoryMenu menu, RecipeBookComponent<?> recipeBookComponent, Inventory playerInventory, Component title) {
-		super(menu, recipeBookComponent, playerInventory, title);
+// PORT-26.4: InventoryScreen no longer has its own init(), the recipe button is made in the parent class
+@Mixin(AbstractRecipeBookScreen.class)
+public abstract class MixinInventoryScreen extends AbstractContainerScreen<InventoryMenu> {
+	public MixinInventoryScreen(InventoryMenu menu, Inventory playerInventory, Component title) {
+		super(menu, playerInventory, title);
 	}
 
 	@Inject(at = @At("RETURN"), method = "init()V")
 	public void onGuiInitPost(CallbackInfo info) {
+		if (!((Object) this instanceof InventoryScreen)) {
+			return;
+		}
 		var bookID = Identifier.tryParse(PatchouliConfig.get().inventoryButtonBook());
 		Book book = BookRegistry.INSTANCE.books.get(bookID);
 		if (book == null) {

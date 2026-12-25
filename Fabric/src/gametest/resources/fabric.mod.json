@@ -1,0 +1,15 @@
+{
+	"schemaVersion": 1,
+	"id": "patchouli_clienttest",
+	"version": "1.0.0",
+	"name": "Patchouli client tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"vazkii.patchouli.fabric.clienttest.PatchouliClientTest"
+		]
+	},
+	"depends": {
+		"patchouli": "*"
+	}
+}

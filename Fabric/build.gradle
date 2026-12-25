@@ -20,6 +20,15 @@ repositories {
 	}
 }
 
+// PORT-26.4: client tests (src/gametest). `./gradlew :Fabric:runClientGameTest` starts a real game, opens the test
+// books and saves screenshots in run/screenshots. Nothing here ships in the jar.
+sourceSets {
+	gametest {
+		compileClasspath += main.compileClasspath + main.output + test.output
+		runtimeClasspath += main.runtimeClasspath + main.output + test.output
+	}
+}
+
 loom {
 	runs {
 		configureEach {
@@ -39,11 +48,19 @@ loom {
 			server()
 			vmArg "-Dfabric-api.gametest=1"
 		}
+		clientGameTest {
+			client()
+			source(sourceSets.gametest)
+			vmArg "-Dfabric.client.gametest"
+		}
 	}
 
 	mods.register(project.ext.mod_id) {
 		sourceSet sourceSets.main
 		sourceSet sourceSets.test
+	}
+	mods.register("patchouli_clienttest") {
+		sourceSet sourceSets.gametest
 	}
 }
 

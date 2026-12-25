@@ -1,24 +1,34 @@
 package vazkii.patchouli.mixin.client;
 
-import com.llamalad7.mixinextras.sugar.Local;
-
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import vazkii.patchouli.client.handler.TooltipHandler;
 
-// PORT-26.4: not in patchouli_fabric.mixins.json for now. AbstractContainerScreen#extractTooltip is gone in 26.4
-// (tooltips go through Tooltip#createForItem and SlotWidget), so the quick lookup needs a new hook.
+// PORT-26.4: slots are widgets that draw their own tooltips now, so the quick lookup asks for the hovered slot
 @Mixin(AbstractContainerScreen.class)
-public class MixinAbstractContainerScreen {
-	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V"), method = "extractTooltip(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V")
-	public void patchouli_onExtractTooltip(GuiGraphicsExtractor extractor, int x, int y, CallbackInfo info, @Local ItemStack stack) {
-		TooltipHandler.onTooltip(extractor, stack, x, y);
+public abstract class MixinAbstractContainerScreen {
+	@Shadow
+	@Final
+	protected AbstractContainerMenu menu;
+
+	@Shadow
+	protected abstract SlotWidget getHoveredSlot();
+
+	@Inject(at = @At("HEAD"), method = "extractCarriedItem(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V")
+	public void patchouli_onExtractTooltip(GuiGraphicsExtractor extractor, CallbackInfo info) {
+		SlotWidget hovered = getHoveredSlot();
+		if (hovered != null && hovered.slot().hasItem() && menu.getCarried().isEmpty()) {
+			TooltipHandler.onTooltip(extractor, hovered.slot().getItem(), extractor.mouseX(), extractor.mouseY());
+		}
 	}
 }

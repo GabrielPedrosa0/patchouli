@@ -26,6 +26,23 @@ jobs:
       run: ./gradlew build --stacktrace
     - name: Run GameTests (Fabric)
       run: ./gradlew :Fabric:runGameTest
+    # Mesa's EGL gives the sRGB-capable window the game asks for
+    - name: Install EGL
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libegl-mesa0
+    - name: Run client tests (Fabric)
+      env:
+        SDL_VIDEO_FORCE_EGL: '1'
+      timeout-minutes: 15
+      run: xvfb-run -a ./gradlew :Fabric:runClientGameTest
+    - name: Archive client screenshots
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: Client screenshots
+        path: |
+          run/**/screenshots/
+          run/**/crash-reports/
+        if-no-files-found: ignore
     - name: Archive Fabric Jar
       uses: actions/upload-artifact@v7
       with:
