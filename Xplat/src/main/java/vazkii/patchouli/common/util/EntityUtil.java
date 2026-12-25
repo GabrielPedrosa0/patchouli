@@ -18,9 +18,14 @@ import org.apache.commons.lang3.tuple.Pair;
 import vazkii.patchouli.api.PatchouliAPI;
 
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 
 public final class EntityUtil {
+
+	// PORT-26.4: reading an entity's ID before it has one throws now, and the renderers read it. Entities shown in books
+	// are never added to a level, so they get negative IDs of their own.
+	private static final AtomicInteger DISPLAY_ENTITY_ID = new AtomicInteger(-1_000_000);
 
 	private EntityUtil() {}
 
@@ -65,6 +70,8 @@ public final class EntityUtil {
 			if (entity == null) {
 				throw new IllegalArgumentException("Can't create entity " + useId);
 			}
+
+			entity.setId(DISPLAY_ENTITY_ID.getAndDecrement());
 
 			if (useNbt != null) {
 				entity.load(TagValueInput.create(problemReporter, world.registryAccess(), useNbt));
