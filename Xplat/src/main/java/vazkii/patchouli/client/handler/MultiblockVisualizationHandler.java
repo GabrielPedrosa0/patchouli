@@ -133,7 +133,7 @@ public final class MultiblockVisualizationHandler {
 		} else if (isAnchored && blocks == blocksDone && airFilled == 0) {
 			timeComplete++;
 			if (timeComplete == 14) {
-				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F));
+				Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.EXPERIENCE_ORB_PICKUP, 1.0F, 0.25F));
 			}
 		} else {
 			timeComplete = 0;

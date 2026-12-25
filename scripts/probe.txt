@@ -1,0 +1,15 @@
+net.minecraft.client.renderer.pipeline.RenderPipelines$SkyParameters
+net.minecraft.client.renderer.SkyRenderer$SkyElement
+net.minecraft.client.gui.GuiPipeline
+net.minecraft.client.gui.GuiGraphicsExtractor
+net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
+net.minecraft.client.gui.components.Tooltip
+net.minecraft.client.gui.render.pip.PictureInPictureRenderer
+net.minecraft.client.renderer.GameRenderer
+net.minecraft.client.KeyMapping
+net.minecraft.client.multiplayer.ClientAdvancements
+net.minecraft.client.gui.screens.Screen
+net.minecraft.client.sounds.SoundManager
+net.minecraft.client.resources.sounds.SimpleSoundInstance
+net.minecraft.server.permissions.PermissionCheck
+net.minecraft.client.renderer.pipeline.GuiRenderPipelineVariant

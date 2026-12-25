@@ -228,7 +228,7 @@ public class BookTextParser {
 	public List<Span> parse(Component text) {
 		List<Span> spans = new ArrayList<>();
 		SpanState state = new SpanState(gui, book, baseStyle);
-		text.visit((style, string) -> {
+		text.visitUnbounded((style, string) -> {
 			spans.addAll(processCommands(expandMacros(string), state, style));
 			return Optional.empty();
 		}, baseStyle);
