@@ -8,8 +8,7 @@
   "client": [
     "client.MixinGameRenderer",
     "client.MixinMinecraft",
-    "client.MixinGuiGraphicsExtractor",
-    "client.MixinAbstractContainerScreen"
+    "client.MixinGuiGraphicsExtractor"
   ],
   "injectors": {
     "defaultRequire": 1

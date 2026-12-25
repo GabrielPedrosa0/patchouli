@@ -10,8 +10,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
-import net.minecraft.client.renderer.item.ItemModels;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
 import net.minecraft.server.packs.PackType;
 
 import vazkii.patchouli.client.base.*;
@@ -42,8 +42,8 @@ public class FabricClientInitializer implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(MessageOpenBookGui.TYPE, FabricMessageOpenBookGui::handle);
 		ClientPlayNetworking.registerGlobalReceiver(MessageReloadBookContents.TYPE, FabricMessageReloadBookContents::handle);
 
-		ItemModels.ID_MAPPER.put(BookModel.Unbaked.ID, BookModel.Unbaked.MAP_CODEC);
-		RangeSelectItemModelProperties.ID_MAPPER.put(BookCompletionModelProperty.ID, BookCompletionModelProperty.MAP_CODEC);
+		Registry.register(BuiltInClientRegistries.ITEM_MODEL_TYPE, BookModel.Unbaked.ID, BookModel.Unbaked.MAP_CODEC);
+		Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, BookCompletionModelProperty.ID, BookCompletionModelProperty.MAP_CODEC);
 
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(BookContentResourceListenerLoader.ID, BookContentResourceListenerLoader.INSTANCE);
 		ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(BookReloadHook.ID, BookReloadHook.INSTANCE);

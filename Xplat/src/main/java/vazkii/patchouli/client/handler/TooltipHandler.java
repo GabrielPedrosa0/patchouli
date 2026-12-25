@@ -2,14 +2,15 @@ package vazkii.patchouli.client.handler;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.datafixers.util.Pair;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.SkyRenderer;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
@@ -29,6 +30,7 @@ import vazkii.patchouli.common.util.ItemStackUtil;
 import vazkii.patchouli.xplat.IClientXplatAbstractions;
 
 public final class TooltipHandler {
+	private static final GuiPipeline LOOKUP_PIPELINE = GuiPipeline.of(() -> RenderPipelines.sky(SkyRenderer.SkyElement.SUNRISE_SUNSET));
 	private static float lexiconLookupTime = 0;
 
 	public static void onTooltip(GuiGraphicsExtractor graphics, ItemStack stack, int mouseX, int mouseY) {
@@ -109,7 +111,7 @@ public final class TooltipHandler {
 	}
 
 	private record TooltipRenderState(
-			RenderPipeline pipeline,
+			GuiPipeline pipeline,
 			TextureSetup textureSetup,
 			Matrix3x2f pose,
 			int cx,
@@ -120,7 +122,7 @@ public final class TooltipHandler {
 			@Nullable ScreenRectangle scissorArea) implements GuiElementRenderState {
 
 		TooltipRenderState(Matrix3x2f pose, int cx, int cy, float angle, float r) {
-			this(RenderPipelines.SUNRISE_SUNSET, TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
+			this(LOOKUP_PIPELINE, TextureSetup.noTexture(), new Matrix3x2f(pose), cx, cy, angle, r, getBounds((int) (cx - r - 2), (int) (cy - r - 2), (int) (cx + r + 2), (int) (cy + r + 2), pose), null);
 		}
 
 		@Override

@@ -1,3 +1,6 @@
+> **Work in progress: this branch (`26.4`) ports the 26.3 port by [gabmaybelle](https://github.com/gabmaybelle/patchouli)
+> to Minecraft 26.4, Fabric only. It has not been released.**
+
 # Patchouli: Unofficial 26.3 Port
 
 > **This is an unofficial port** of [Patchouli](https://github.com/VazkiiMods/Patchouli) by Vazkii and williewillus

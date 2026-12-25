@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import vazkii.patchouli.client.handler.TooltipHandler;
 
+// PORT-26.4: not in patchouli_fabric.mixins.json for now. AbstractContainerScreen#extractTooltip is gone in 26.4
+// (tooltips go through Tooltip#createForItem and SlotWidget), so the quick lookup needs a new hook.
 @Mixin(AbstractContainerScreen.class)
 public class MixinAbstractContainerScreen {
 	@Inject(at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;setTooltipForNextFrame(Lnet/minecraft/client/gui/Font;Ljava/util/List;Ljava/util/Optional;IILnet/minecraft/resources/Identifier;Z)V"), method = "extractTooltip(Lnet/minecraft/client/gui/GuiGraphicsExtractor;II)V")

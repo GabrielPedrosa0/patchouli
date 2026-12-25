@@ -61,6 +61,10 @@ public class BookTextRenderer implements Renderable {
 	}
 
 	@Override
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		extractRenderState(graphics, graphics.mouseX(), graphics.mouseY(), graphics.partialTicks());
+	}
+
 	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
 		if (words.isEmpty()) {
 			return;

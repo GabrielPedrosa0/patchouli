@@ -22,4 +22,5 @@ plugins {
 }
 
 rootProject.name = 'Patchouli'
-include("Xplat", "Fabric", "NeoForge")
+// 26.4: Fabric only for now
+include("Xplat", "Fabric")

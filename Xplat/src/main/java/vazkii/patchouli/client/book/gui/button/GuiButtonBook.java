@@ -32,14 +32,14 @@ public class GuiButtonBook extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
 		active = displayCondition.get();
 		if (!active) {
 			return;
 		}
 		//RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-		GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u + (isHoveredOrFocused() ? width : 0), v, width, height);
-		if (isHoveredOrFocused()) {
+		GuiBook.drawFromTexture(graphics, parent.book, getX(), getY(), u + (isHighlighted() ? width : 0), v, width, height);
+		if (isHighlighted()) {
 			parent.setTooltip(getTooltipLines());
 		}
 	}
